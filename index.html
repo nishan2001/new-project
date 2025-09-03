@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Restaurant Sentiment & Recommendations</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="https://unpkg.com/mvp.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { background: #f9f9f9; color: #333; }
+    main.wrap { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+    h1 { text-align: center; margin-bottom: 1rem; }
+    .grid { display: grid; gap: 1rem; }
+    @media (min-width: 900px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+    .kpi { padding: 1.2rem; border-radius: 12px; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    .muted { color: #666; font-size: 0.9rem; }
+    .examples li { margin-bottom: .4rem; }
+    .pill { display:inline-block; padding: .3rem .7rem; border-radius: 999px; background:#e0e0e0; font-weight:600; }
+    input, button, textarea { font-size: 1rem; padding: 0.4rem 0.6rem; }
+    button { background: #4caf50; color: #fff; border: none; cursor: pointer; border-radius: 6px; }
+    button:hover { background: #45a049; }
+    canvas { background: #fff; border-radius: 12px; padding: 0.5rem; }
+    textarea { width: 100%; resize: vertical; border-radius: 6px; border:1px solid #ccc; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>Restaurant Sentiment & Recommendations</h1>
+      <p class="muted">Type a restaurant name to see rating distribution & sentiment. Get top recommendations below.</p>
+    </header>
+
+    <!-- Search section -->
+    <section style="margin-bottom:1.5rem; text-align:center;">
+      <input list="restaurants" id="restaurant" placeholder="e.g., Roadhouse Cafe" style="width:60%;">
+      <datalist id="restaurants"></datalist>
+      <button id="searchBtn">Analyze</button>
+      <span id="status" class="pill"></span>
+    </section>
+
+    <!-- Overview + Rating -->
+    <section class="grid grid-2" style="margin-bottom:1.5rem;">
+      <div class="kpi">
+        <h3>Overview</h3>
+        <p><strong id="displayName">—</strong></p>
+        <p>Total reviews: <strong id="totalReviews">0</strong></p>
+        <p>Average rating: <strong id="avgRating">0.0</strong></p>
+        <p>Positive: <strong id="posCount">0</strong> &nbsp; Negative: <strong id="negCount">0</strong></p>
+      </div>
+
+      <div class="kpi">
+        <h3>Rating Distribution</h3>
+        <canvas id="ratingChart" height="180"></canvas>
+      </div>
+    </section>
+
+    <!-- Sentiment + Example Reviews -->
+    <section class="grid grid-2" style="margin-bottom:2rem;">
+      <div class="kpi">
+        <h3>Sentiment Split</h3>
+        <canvas id="sentimentChart" height="180"></canvas>
+        <p class="muted">* Positive/Negative derived from ratings in dataset; new text uses SVM.</p>
+      </div>
+      <div class="kpi">
+        <h3>Example Reviews</h3>
+        <div class="grid grid-2">
+          <div>
+            <h4 style="color:green;">Positive</h4>
+            <ul class="examples" id="examplesPos"></ul>
+          </div>
+          <div>
+            <h4 style="color:red;">Negative</h4>
+            <ul class="examples" id="examplesNeg"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Write a Review -->
+    <section class="kpi" style="margin-bottom:2rem;">
+      <h3>Write a Review</h3>
+      <textarea id="newReview" rows="3" placeholder="Type your review here..."></textarea>
+      <button id="predictBtn" style="margin-top:0.5rem;">Predict Sentiment</button>
+      <p class="muted">Predicted Sentiment: <strong id="predictedSentiment">—</strong></p>
+    </section>
+
+    <!-- Recommendations -->
+    <section class="kpi" style="margin-bottom:2rem;">
+      <h3>Recommended Restaurants</h3>
+      <button id="recBtn">Show Top 5</button>
+      <ul id="recList"></ul>
+    </section>
+
+  </main>
+
+  <script src="/static/main.js"></script>
+</body>
+</html>
